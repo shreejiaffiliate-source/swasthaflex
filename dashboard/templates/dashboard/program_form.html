@@ -1,0 +1,64 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post" enctype="multipart/form-data" class="form-card">
+    {% csrf_token %}
+
+    <label>Title</label>
+    <input type="text" name="title" value="{% if program %}{{ program.title }}{% endif %}" required>
+
+    <label>Slug</label>
+    <input type="text" name="slug" value="{% if program %}{{ program.slug }}{% endif %}" placeholder="Auto generated if empty">
+
+    <label>Category</label>
+    <select name="category" required>
+        {% for c in categories %}
+            <option value="{{ c.id }}" {% if program and program.category.id == c.id %}selected{% endif %}>
+                {{ c.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Description</label>
+    <textarea name="description" rows="4">{% if program %}{{ program.description }}{% endif %}</textarea>
+
+    <label>Difficulty</label>
+    <select name="difficulty">
+        <option value="beginner" {% if program and program.difficulty == "beginner" %}selected{% endif %}>Beginner</option>
+        <option value="intermediate" {% if program and program.difficulty == "intermediate" %}selected{% endif %}>Intermediate</option>
+        <option value="advanced" {% if program and program.difficulty == "advanced" %}selected{% endif %}>Advanced</option>
+    </select>
+
+    <label>Total Minutes</label>
+    <input type="number" name="total_minutes" value="{% if program %}{{ program.total_minutes }}{% else %}5{% endif %}">
+
+    <label>Program Type</label>
+    <input type="text" name="program_type" value="{% if program %}{{ program.program_type }}{% else %}stretch{% endif %}">
+
+    <label>Sort Order</label>
+    <input type="number" name="sort_order" value="{% if program %}{{ program.sort_order }}{% else %}0{% endif %}">
+
+    <label>Cover Image</label>
+    <input type="file" name="cover_image">
+
+    <label>Banner Image</label>
+    <input type="file" name="banner_image">
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="is_premium" {% if program and program.is_premium %}checked{% endif %}>
+        Premium
+    </label>
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="is_active" {% if not program or program.is_active %}checked{% endif %}>
+        Active
+    </label>
+
+    <div class="form-actions">
+        <button class="btn-success" type="submit">Save Program</button>
+        <a class="btn-small" href="{% url 'dashboard_programs' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post" enctype="multipart/form-data" class="form-card">
+    {% csrf_token %}
+
+    <label>Name</label>
+    <input type="text" name="name" value="{% if exercise %}{{ exercise.name }}{% endif %}" required>
+
+    <label>Slug</label>
+    <input type="text" name="slug" value="{% if exercise %}{{ exercise.slug }}{% endif %}" placeholder="Auto generated if empty">
+
+    <label>Short Description</label>
+    <textarea name="short_description" rows="3">{% if exercise %}{{ exercise.short_description }}{% endif %}</textarea>
+
+    <label>Instructions</label>
+    <textarea name="instructions" rows="5">{% if exercise %}{{ exercise.instructions }}{% endif %}</textarea>
+
+    <label>Difficulty</label>
+    <select name="difficulty">
+        <option value="beginner" {% if exercise and exercise.difficulty == "beginner" %}selected{% endif %}>Beginner</option>
+        <option value="intermediate" {% if exercise and exercise.difficulty == "intermediate" %}selected{% endif %}>Intermediate</option>
+        <option value="advanced" {% if exercise and exercise.difficulty == "advanced" %}selected{% endif %}>Advanced</option>
+    </select>
+
+    <label>Duration Seconds</label>
+    <input type="number" name="duration_seconds_default" value="{% if exercise %}{{ exercise.duration_seconds_default }}{% else %}30{% endif %}">
+
+    <label>Rest Seconds</label>
+    <input type="number" name="rest_seconds_default" value="{% if exercise %}{{ exercise.rest_seconds_default }}{% else %}10{% endif %}">
+
+    <label>Calories Estimate</label>
+    <input type="number" name="calories_estimate" value="{% if exercise %}{{ exercise.calories_estimate }}{% else %}5{% endif %}">
+
+    <label>Body Area</label>
+    <input type="text" name="body_area" value="{% if exercise %}{{ exercise.body_area }}{% endif %}">
+
+    <label>Thumbnail</label>
+    <input type="file" name="thumbnail">
+
+    <label>Animation File</label>
+    <input type="file" name="animation_file">
+
+    <label>Video File</label>
+    <input type="file" name="video_file">
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="is_premium" {% if exercise and exercise.is_premium %}checked{% endif %}>
+        Premium
+    </label>
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="is_active" {% if not exercise or exercise.is_active %}checked{% endif %}>
+        Active
+    </label>
+
+    <div class="form-actions">
+        <button class="btn-success" type="submit">Save Exercise</button>
+        <a class="btn-small" href="{% url 'dashboard_exercises' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

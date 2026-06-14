@@ -1,0 +1,35 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post" class="form-card">
+    {% csrf_token %}
+
+    <label>Program</label>
+    <select name="program" required>
+        {% for p in programs %}
+            <option value="{{ p.id }}" {% if program_day and program_day.program.id == p.id %}selected{% endif %}>
+                {{ p.title }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Day Number</label>
+    <input type="number" name="day_number" value="{% if program_day %}{{ program_day.day_number }}{% else %}1{% endif %}" required>
+
+    <label>Title</label>
+    <input type="text" name="title" value="{% if program_day %}{{ program_day.title }}{% endif %}" required>
+
+    <label>Description</label>
+    <textarea name="description" rows="4">{% if program_day %}{{ program_day.description }}{% endif %}</textarea>
+
+    <label>Estimated Minutes</label>
+    <input type="number" name="estimated_minutes" value="{% if program_day %}{{ program_day.estimated_minutes }}{% else %}5{% endif %}">
+
+    <div class="form-actions">
+        <button class="btn-success" type="submit">Save Program Day</button>
+        <a class="btn-small" href="{% url 'dashboard_program_days' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

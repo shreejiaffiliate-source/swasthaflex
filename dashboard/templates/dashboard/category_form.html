@@ -1,0 +1,37 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post" enctype="multipart/form-data" class="form-card">
+    {% csrf_token %}
+
+    <label>Name</label>
+    <input type="text" name="name" value="{% if category %}{{ category.name }}{% endif %}" required>
+
+    <label>Slug</label>
+    <input type="text" name="slug" value="{% if category %}{{ category.slug }}{% endif %}" placeholder="Auto generated if empty">
+
+    <label>Description</label>
+    <textarea name="description" rows="4">{% if category %}{{ category.description }}{% endif %}</textarea>
+
+    <label>Sort Order</label>
+    <input type="number" name="sort_order" value="{% if category %}{{ category.sort_order }}{% else %}0{% endif %}">
+
+    <label>Icon</label>
+    <input type="file" name="icon">
+
+    <label>Cover Image</label>
+    <input type="file" name="cover_image">
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="is_active" {% if not category or category.is_active %}checked{% endif %}>
+        Active
+    </label>
+
+    <div class="form-actions">
+        <button class="btn-success" type="submit">Save Category</button>
+        <a class="btn-small" href="{% url 'dashboard_categories' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

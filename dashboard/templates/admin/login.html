@@ -1,0 +1,80 @@
+{% extends "admin/login.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    body.login {
+        background: radial-gradient(circle at top, #1b4332, #0B132B 55%);
+        min-height: 100vh;
+    }
+
+    .login #container {
+        background: #111A33;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 25px 70px rgba(0,0,0,0.45);
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .login #header {
+        background: linear-gradient(135deg, #2D6A4F, #1C2541);
+        padding: 24px;
+    }
+
+    .login #header h1 a {
+        color: #fff !important;
+        font-size: 0;
+    }
+
+    .login #header h1 a::after {
+        content: "SwasthaFlex Admin";
+        font-size: 28px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+
+    .login #content {
+        padding: 28px;
+    }
+
+    .login .form-row label {
+        color: #d1d5db;
+        font-weight: 600;
+    }
+
+    .login input[type="text"],
+    .login input[type="password"] {
+        background: #0B132B;
+        color: white;
+        border: 1px solid #2d3657;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+    .login input[type="text"]:focus,
+    .login input[type="password"]:focus {
+        border-color: #2D6A4F;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(45,106,79,0.25);
+    }
+
+    .submit-row {
+        padding: 0 !important;
+        text-align: center !important;
+    }
+
+    .submit-row input {
+        background: #2D6A4F !important;
+        color: white !important;
+        border-radius: 12px !important;
+        padding: 12px 28px !important;
+        border: none !important;
+        font-weight: 700;
+    }
+
+    .submit-row input:hover {
+        background: #40916C !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SwasthaFlex Admin</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0B132B;
+            color: white;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #111A33;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 24px;
+        }
+
+        .sidebar h2 {
+            color: #2D6A4F;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #2D6A4F;
+            color: white;
+        }
+
+        .main {
+            margin-left: 288px;
+            padding: 30px;
+            padding-bottom: 140px;
+            max-width: calc(100vw - 320px);
+            overflow-x: auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: #1C2541;
+            padding: 22px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .card h3 {
+            color: #9ca3af;
+            margin: 0 0 10px;
+        }
+
+        .card h1 {
+            margin: 0;
+            color: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1000px;
+            border-collapse: collapse;
+            background: #1C2541;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #2d3657;
+            text-align: left;
+        }
+
+        td {
+            vertical-align: middle;
+        }
+
+        td form {
+            display: inline-block;
+            margin: 0;
+        }
+
+        th {
+            color: #2D6A4F;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .active {
+            background: #2D6A4F;
+        }
+
+        .inactive {
+            background: #9f1239;
+        }
+
+        .btn-small,
+        .btn-danger,
+        .btn-success {
+            display: inline-block;
+            margin: 3px;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .btn-small {
+            background: #334155;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .btn-small:hover {
+            background: #475569;
+        }
+
+        .btn-danger {
+            background: #9f1239;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-danger:hover {
+            background: #be123c;
+        }
+
+        .btn-success {
+            background: #2D6A4F;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-success:hover {
+            background: #40916C;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+        }
+
+        .alert-success {
+            background: #2D6A4F;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .form-card {
+            background: #1C2541;
+            padding: 24px;
+            border-radius: 18px;
+            max-width: 760px;
+            margin-bottom: 80px;
+        }
+
+        .form-card label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 8px;
+            color: #d1d5db;
+            font-weight: bold;
+        }
+
+        .form-card input,
+        .form-card textarea,
+        .form-card select {
+            width: 100%;
+            box-sizing: border-box;
+            background: #0B132B;
+            color: white;
+            border: 1px solid #2d3657;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .form-card input[type="file"] {
+            padding: 14px;
+        }
+
+        .checkbox-row {
+            display: flex !important;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-row input {
+            width: auto;
+        }
+
+        .form-actions {
+            margin-top: 26px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding-bottom: 40px;
+        }
+
+        .table-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .pagination {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .page-link {
+            background: #1C2541;
+            color: white;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid #2d3657;
+            font-weight: bold;
+        }
+
+        .page-link:hover {
+            background: #2D6A4F;
+        }
+
+        .page-current {
+            background: #2D6A4F;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .page-disabled {
+            background: #111A33;
+            color: #6b7280;
+            padding: 9px 14px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>💪 SwasthaFlex</h2>
+
+    <a href="{% url 'dashboard_home' %}">📊 Dashboard</a>
+    <a href="{% url 'dashboard_users' %}">👥 Users</a>
+    <a href="{% url 'dashboard_categories' %}">📂 Categories</a>
+    <a href="{% url 'dashboard_programs' %}">📋 Programs</a>
+    <a href="{% url 'dashboard_program_days' %}">📅 Program Days</a>
+    <a href="{% url 'dashboard_program_day_exercises' %}">🧩 Day Exercises</a>
+    <a href="{% url 'dashboard_exercises' %}">🏋️ Exercises</a>
+    <a href="{% url 'dashboard_challenges' %}">🏆 Challenges</a>
+    <a href="/admin/">⚙️ Django Admin</a>
+    <a href="{% url 'dashboard_logout' %}">🚪 Logout</a>
+</div>
+
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

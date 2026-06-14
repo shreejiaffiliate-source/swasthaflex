@@ -1,0 +1,73 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<h1>Dashboard Overview</h1>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Users</h3>
+        <h1>{{ total_users }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Active Users</h3>
+        <h1>{{ active_users }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Programs</h3>
+        <h1>{{ total_programs }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Exercises</h3>
+        <h1>{{ total_exercises }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Categories</h3>
+        <h1>{{ total_categories }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Challenges</h3>
+        <h1>{{ total_challenges }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Today Workouts</h3>
+        <h1>{{ today_workouts }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Total Minutes</h3>
+        <h1>{{ total_minutes }}</h1>
+    </div>
+</div>
+
+<br><br>
+
+<h2>Recent Workouts</h2>
+
+<table>
+    <tr>
+        <th>User</th>
+        <th>Program</th>
+        <th>Minutes</th>
+        <th>Date</th>
+    </tr>
+
+    {% for w in recent_workouts %}
+    <tr>
+        <td>{{ w.user.email }}</td>
+        <td>{{ w.program_title }}</td>
+        <td>{{ w.total_minutes }}</td>
+        <td>{{ w.completed_at }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No workouts found</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

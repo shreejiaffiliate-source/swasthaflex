@@ -1,0 +1,34 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post" enctype="multipart/form-data" class="form-card">
+    {% csrf_token %}
+
+    <label>Title</label>
+    <input type="text" name="title" value="{% if challenge %}{{ challenge.title }}{% endif %}" required>
+
+    <label>Slug</label>
+    <input type="text" name="slug" value="{% if challenge %}{{ challenge.slug }}{% endif %}" placeholder="Auto generated if empty">
+
+    <label>Description</label>
+    <textarea name="description" rows="4">{% if challenge %}{{ challenge.description }}{% endif %}</textarea>
+
+    <label>Duration Days</label>
+    <input type="number" name="duration_days" value="{% if challenge %}{{ challenge.duration_days }}{% else %}7{% endif %}">
+
+    <label>Cover Image</label>
+    <input type="file" name="cover_image">
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="is_active" {% if not challenge or challenge.is_active %}checked{% endif %}>
+        Active
+    </label>
+
+    <div class="form-actions">
+        <button class="btn-success" type="submit">Save Challenge</button>
+        <a class="btn-small" href="{% url 'dashboard_challenges' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

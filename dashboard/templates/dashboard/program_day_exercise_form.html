@@ -1,0 +1,41 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post" class="form-card">
+    {% csrf_token %}
+
+    <label>Program Day</label>
+    <select name="program_day" required>
+        {% for d in program_days %}
+            <option value="{{ d.id }}" {% if day_exercise and day_exercise.program_day.id == d.id %}selected{% endif %}>
+                {{ d.program.title }} - Day {{ d.day_number }} - {{ d.title }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Exercise</label>
+    <select name="exercise" required>
+        {% for e in exercises %}
+            <option value="{{ e.id }}" {% if day_exercise and day_exercise.exercise.id == e.id %}selected{% endif %}>
+                {{ e.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Sequence</label>
+    <input type="number" name="sequence" value="{% if day_exercise %}{{ day_exercise.sequence }}{% else %}1{% endif %}">
+
+    <label>Duration Seconds</label>
+    <input type="number" name="duration_seconds" value="{% if day_exercise %}{{ day_exercise.duration_seconds }}{% else %}30{% endif %}">
+
+    <label>Rest Seconds</label>
+    <input type="number" name="rest_seconds" value="{% if day_exercise %}{{ day_exercise.rest_seconds }}{% else %}10{% endif %}">
+
+    <div class="form-actions">
+        <button class="btn-success" type="submit">Save Day Exercise</button>
+        <a class="btn-small" href="{% url 'dashboard_program_day_exercises' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
